@@ -1,0 +1,1180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091b2b">
+  <meta name="description" content="FORMA 白色棉纹纸三折包裹卡，点击体验左右翻折、正反面、光标缩放与随卡礼遇抽卡交互。">
+  <title>FORMA 器物家族 · 原创交互包裹卡预览</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23091b2b'/%3E%3Cpath d='M9 17.5L18.5 14V32.5L9 36Z' fill='%23d5bc8b'/%3E%3Cpath d='M20 14L28 17.5V36L20 32.5Z' fill='%23d5bc8b' opacity='.62'/%3E%3Cpath d='M29.5 17.5L39 14V32.5L29.5 36Z' fill='%23d5bc8b'/%3E%3C/svg%3E">
+  <style>
+:root{--embedded-image-0:url('__GT_RESOURCE_0__');--embedded-image-1:url('__GT_RESOURCE_1__');--embedded-image-2:url('__GT_RESOURCE_2__');--embedded-image-3:url('__GT_RESOURCE_3__');--embedded-image-4:url('__GT_RESOURCE_4__');--embedded-image-5:url('__GT_RESOURCE_5__');--embedded-image-6:url('__GT_RESOURCE_6__');--embedded-image-7:url('__GT_RESOURCE_7__');--embedded-image-8:url('__GT_RESOURCE_8__');--embedded-image-9:url('__GT_RESOURCE_9__');--embedded-image-10:url('__GT_RESOURCE_10__');--embedded-image-11:url('__GT_RESOURCE_11__');--embedded-image-12:url('__GT_RESOURCE_12__');--embedded-image-13:url('__GT_RESOURCE_13__');--embedded-image-14:url('__GT_RESOURCE_14__');--embedded-image-15:url('__GT_RESOURCE_15__');--embedded-image-16:url('__GT_RESOURCE_16__')}
+
+:root{
+  color-scheme:dark;
+  --navy:#091b2b;
+  --navy-light:#122b3e;
+  --gold:#d5bc8b;
+  --muted:#96a5af;
+  --white:#f3f0e8;
+  --rule:rgba(211,189,145,.19);
+  --paper:#fbfaf7;
+  font-family:Inter,"Helvetica Neue","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+  font-synthesis:none;
+  text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 68% 0%,#173147 0,transparent 46%),var(--navy);color:var(--white);min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:default;opacity:.32}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+button{touch-action:manipulation}
+[hidden]{display:none!important}
+.site-header{height:56px;padding-inline:26px;margin:auto;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule)}
+.wordmark{font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;font-size:20px;letter-spacing:3.2px;color:var(--gold);white-space:nowrap;font-weight:400;display:inline-flex;align-items:center}
+.header-caption{color:#afbac0;font-size:12px;letter-spacing:2.4px}
+main{padding:0 24px 24px;margin:auto}
+.intro{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.eyebrow{display:none;margin:0 0 14px;color:var(--gold);font-size:10px;letter-spacing:3.25px;line-height:1}
+h1{font-family:"Songti SC","Noto Serif CJK SC","STSong",Georgia,serif;font-size:28px;letter-spacing:2.1px;font-weight:400;margin:0;line-height:1.35}
+.specification{display:flex;align-items:flex-end;flex-direction:column;gap:8px;color:#b2bdc3;font-size:11px;letter-spacing:.5px}
+.specification b{font-weight:400;margin:0 8px;color:#687e8e}
+.material{font-size:13px;color:#e6d5b6;letter-spacing:1.4px;display:flex;align-items:center;gap:9px}
+.material i{width:10px;height:10px;border-radius:50%;background:#1d3449;box-shadow:0 0 0 1px #967e52,inset 1px 1px 2px #4f6170}
+.preview{position:relative;isolation:isolate;border-radius:5px;background:linear-gradient(120deg,#d8dcd7 0%,#eeeae2 51%,#d8dad5 100%);color:#3d4649;box-shadow:0 20px 60px #020a1133;border:1px solid #edeae060;overflow:hidden}
+.stage-toolbar{position:relative;height:44px;padding:0 25px;display:flex;align-items:center;justify-content:space-between;z-index:10}
+.state-label{font-size:11px;margin:0;display:flex;align-items:center;gap:8px;letter-spacing:1.1px}
+.state-label i{height:5px;width:5px;background:#8c7853;border-radius:50%}
+.stage-toolbar .icon-button{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;background:none;color:#596157}
+.view-tools{position:absolute;z-index:12;left:50%;top:calc(100% - 100px);transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);display:flex;align-items:center;justify-content:center;gap:10px;padding:0 6px;border-radius:5px;touch-action:manipulation}
+.view-tools button{background:none;border:0;min-height:42px;padding:9px 12px;display:flex;align-items:center;gap:8px;color:#4b5353;font-size:16px;line-height:1.4;letter-spacing:.5px;white-space:nowrap;transition:color .2s,opacity .2s}
+.view-tools button:hover:not(:disabled){color:#876a37}
+.view-tools button:focus-visible{outline-color:#8e713c;outline-offset:5px}
+.tool-separator{display:block;width:1px;height:19px;background:#69736e35;margin:0 2px}
+.diagonal-arrow{font-size:16px;line-height:10px}
+.turn-icon{display:inline-block;font-size:20px;line-height:12px}
+.fullscreen-icon{width:12px;height:12px;background:linear-gradient(currentColor,currentColor) left top/5px 1px no-repeat,linear-gradient(currentColor,currentColor) left top/1px 5px no-repeat,linear-gradient(currentColor,currentColor) right top/5px 1px no-repeat,linear-gradient(currentColor,currentColor) right top/1px 5px no-repeat,linear-gradient(currentColor,currentColor) left bottom/5px 1px no-repeat,linear-gradient(currentColor,currentColor) left bottom/1px 5px no-repeat,linear-gradient(currentColor,currentColor) right bottom/5px 1px no-repeat,linear-gradient(currentColor,currentColor) right bottom/1px 5px no-repeat}
+.viewport{position:relative;height:clamp(420px,calc(100dvh - 350px),740px);min-height:420px;perspective:2400px;perspective-origin:50% 46%;touch-action:none;overflow:hidden;user-select:none;-webkit-user-select:none}
+.preview:not([data-perspective="true"]) .viewport{perspective:none}
+.viewport[data-zoomed=true],.viewport[data-zoomed=true] .leaf{cursor:grab;touch-action:none}
+.viewport.panning,.viewport.panning .leaf{cursor:grabbing}
+.viewport.pinching{cursor:zoom-in}
+.viewport[data-zoomed="true"] + .view-tools{background:#eeeae2f2;box-shadow:0 2px 16px #333c2822}
+.book{position:absolute;left:50%;top:50%;width:var(--page-width,520px);height:var(--page-height,284.76190px);margin-left:calc(var(--page-width,520px) / -2);margin-top:calc(var(--page-height,284.76190px) / -2);transform-style:preserve-3d;will-change:transform;transform:scale(1)}
+.panel{position:absolute;width:var(--page-width,520px);height:var(--page-height,284.76190px);transform-style:preserve-3d;top:0;border:0;padding:0;background:transparent;appearance:none;outline-offset:8px}
+.center-panel{left:0}
+.left-leaf{left:calc(var(--page-width,520px) * -1);transform-origin:100% 50%;transform:translateZ(1.6px) rotateY(180deg)}
+.right-leaf{left:var(--page-width,520px);transform-origin:0% 50%;transform:translateZ(.8px) rotateY(-180deg)}
+.leaf{will-change:transform;touch-action:none}
+.leaf:disabled{opacity:1}
+.leaf:focus-visible{outline:none}
+.leaf:focus-visible .paper-face{box-shadow:0 0 0 2px #b49a62}
+.preview[aria-busy="false"] .book,.preview[aria-busy="false"] .leaf,.preview[aria-busy="false"] .fold-bridge{will-change:auto}
+.paper-face{display:block;position:absolute;inset:0;background-color:var(--paper);background-repeat:no-repeat;background-size:100% 100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 1.3px 0 #c6c0b2,0 -.6px 0 #fffdfa,0 0 0 .6px #c3c0b7;transform-style:flat}
+.paper-face::after{content:'';pointer-events:none;position:absolute;inset:0;background:linear-gradient(90deg,#000 0,transparent 5%,transparent 93%,#252117 100%);opacity:var(--crease-shade,.04)}
+.inside{transform:translateZ(.35px)}
+.outside{transform:rotateY(180deg) translateZ(.35px)}
+.paper-face.inner-left,.flat-page.inner-left{background-image:var(--embedded-image-5);background-size:100% 100%}
+.paper-face.middle,.flat-page.middle,.paper-face.founder,.flat-page.founder{background-image:var(--embedded-image-6);background-size:100% 100%}
+.paper-face.cover,.flat-page.cover{background-image:var(--embedded-image-7);background-size:100% 100%}
+.paper-face.outer-middle,.flat-page.outer-middle{background-image:var(--embedded-image-8);background-size:100% 100%}
+.paper-face.products-continuation,.flat-page.products-continuation{background-image:var(--embedded-image-14);background-size:100% 100%;background-position:0 0}
+.paper-face.inner-right{border-radius:0 4px 4px 0}
+.paper-face.cover,.paper-face.outer-middle{box-shadow:0 1px 0 #f8f7f3,0 2px 0 #c8c6bd,0 3px 0 #f4f3ed,0 4px 0 #bdbbb3,0 9px 17px #25251e17,0 0 0 .6px #d2d0c7}
+.fold-bridge{position:absolute;top:0;height:var(--page-height,284.76190px);transform-style:preserve-3d;will-change:transform}
+.fold-bridge-left{left:calc(var(--left-buffer,12.38095px) * -1);width:var(--left-buffer,12.38095px);transform-origin:100% 50%;transform:rotateY(90deg)}
+.fold-bridge-right{left:var(--page-width,520px);width:var(--right-buffer,7.42857px);transform-origin:0% 50%;transform:rotateY(-90deg)}
+.fold-bridge-left > .left-leaf{left:calc(var(--page-width,520px) * -1);transform:rotateY(90deg)}
+.fold-bridge-right > .right-leaf{left:100%;transform:rotateY(-90deg)}
+.hinge-face{display:block;position:absolute;inset:0;pointer-events:none;backface-visibility:hidden;-webkit-backface-visibility:hidden;background-size:100% 100%;background-repeat:no-repeat;background-color:var(--paper);box-shadow:0 1.3px 0 #c6c0b2,0 -.6px 0 #fffdfa,0 0 0 .6px #c3c0b7}
+.hinge-inside{transform:translateZ(.35px)}
+.hinge-outside{transform:rotateY(180deg) translateZ(.35px)}
+.hinge-outer-inside{background-image:var(--embedded-image-9)}
+.hinge-outer-outside{background-image:var(--embedded-image-10)}
+.hinge-inner-inside{background-image:var(--embedded-image-11)}
+.hinge-inner-outside{background-image:var(--embedded-image-12)}
+.floor-shadow{position:absolute;left:50%;top:50%;width:520px;height:250px;border-radius:14px;background:#2e342a21;filter:blur(15px);transform:translate(-50%,-42%);pointer-events:none;opacity:.8}
+.stage-bottom{height:44px;margin:0 25px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:10px;letter-spacing:.9px;color:#72786f;position:relative;z-index:5;border-top:1px solid #83857924}
+.stage-hint{display:flex;align-items:center;gap:8px;font-size:11px;color:#50574e;letter-spacing:.55px}
+.click-icon{width:10px;height:14px;border:1px solid currentColor;display:inline-block;border-radius:7px;position:relative;flex-shrink:0}
+.click-icon::after{content:'';position:absolute;top:2px;left:3.5px;height:3px;width:1px;background:currentColor}
+.paper-size{min-width:100px;font-variant-numeric:tabular-nums}
+.zoom-controls{display:flex;align-items:center;gap:7px;flex-shrink:0;color:#515a51}
+.zoom-controls button{border:1px solid #79807250;background:#fbfaf74a;border-radius:3px;width:28px;height:27px;padding:0;font-size:17px;line-height:1}
+.zoom-controls button:hover:not(:disabled){background:#fbfaf7;color:#806735}
+.zoom-controls .fit-button{width:auto;padding:0 10px;margin-left:5px;font-size:11px;letter-spacing:.5px}
+.zoom-controls output{min-width:40px;text-align:center;font-size:11px;font-variant-numeric:tabular-nums}
+.control-bar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:16px}
+.leaf-controls{display:flex;align-items:center;gap:24px}
+.leaf-controls button{display:flex;align-items:center;gap:13px;border:0;background:none;color:#dddcd4;padding:10px 0;font-size:12px;letter-spacing:.8px;transition:color .2s,opacity .2s}
+.leaf-controls button:not(:disabled):hover{color:var(--gold)}
+.control-divider{width:1px;height:15px;background:var(--rule)}
+.arrow{width:20px;height:10px;position:relative;display:inline-block;flex-shrink:0}
+.arrow::before{content:'';position:absolute;left:0;right:0;top:4.5px;height:1px;background:currentColor}
+.arrow::after{content:'';position:absolute;right:0;top:1.5px;width:6px;height:6px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+.arrow-left{transform:rotate(180deg)}
+.main-controls{display:flex;align-items:center;gap:23px}
+.quiet-button{display:flex;align-items:center;gap:8px;background:none;border:0;padding:11px 0;color:#bdc5c7;font-size:12px;letter-spacing:.8px;transition:color .2s}
+.quiet-button:hover:not(:disabled){color:var(--gold)}
+.primary-button{display:flex;align-items:center;justify-content:space-between;gap:24px;border:1px solid #d5bc8b;background:var(--gold);color:#14283a;min-width:164px;padding:15px 21px;border-radius:2px;font-size:12px;letter-spacing:1px;transition:background .2s,box-shadow .2s}
+.primary-button:hover{background:#e7d3ac;box-shadow:0 4px 18px #0002}
+.play-icon{border-top:4px solid transparent;border-bottom:4px solid transparent;border-left:6px solid currentColor;width:0;height:0;display:block}
+.play-icon.playing{width:6px;height:8px;border:0;border-right:2px solid currentColor;border-left:2px solid currentColor}
+.state-navigation{display:flex;justify-content:center;gap:8px;margin:0}
+.state-navigation button{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:10px;letter-spacing:1.1px;padding:0 7px 3px;background:none;border:0;color:#7d929f;transition:color .2s}
+.step-line{display:block;width:30px;height:2px;background:#334957;transition:background .2s,width .2s}
+.state-navigation button[aria-current]{color:var(--gold)}
+.state-navigation button[aria-current] .step-line{background:var(--gold)}
+.state-navigation button:hover{color:#e9dac0}
+.keyboard-hint{color:#78909f;font-size:10px;letter-spacing:.7px;text-align:center;margin:12px 0 0;line-height:1.8}
+.showcase-credit{color:#5e7585;font-size:10px;letter-spacing:.6px;text-align:center;margin:8px 0 0;line-height:1.7}
+kbd{font:11px inherit;display:inline-flex;align-items:center;justify-content:center;border:1px solid #344a5a;min-width:19px;height:17px;border-radius:3px;margin:0 2px}
+.sr-only{position:absolute!important;overflow:hidden;clip:rect(1px,1px,1px,1px);width:1px;height:1px;white-space:nowrap}
+.asset-error{color:#e1b5a5;text-align:center;font-size:13px;padding:15px}
+.fullscreen-controls{display:none}
+.preview:fullscreen{border:0;border-radius:0;height:100dvh;display:flex;flex-direction:column;justify-content:center}
+.preview:fullscreen .stage-toolbar{position:relative;height:62px;padding:0 35px}
+.preview:fullscreen .viewport{height:calc(100dvh - 166px);min-height:320px}
+.preview:fullscreen .stage-bottom{margin:0 35px}
+.preview:fullscreen .fullscreen-controls{display:flex;justify-content:center;gap:18px;padding-bottom:12px}
+.fullscreen-controls button{background:#183047;color:#ead7b2;border:0;padding:12px 25px;border-radius:2px;font-size:12px}
+.header-actions{display:flex;align-items:center;gap:18px}
+.download-button{display:inline-flex;gap:8px;align-items:center;justify-content:center;color:var(--gold);font:inherit;font-size:12px;white-space:nowrap;text-decoration:none;border:1px solid var(--rule);background:transparent;border-radius:2px;padding:8px 13px}
+.download-button:hover{border-color:var(--gold);background:#d5bc8b0b}
+.download-button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.download-button.artwork-download{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.download-button[aria-disabled="true"]{opacity:.65;cursor:progress}
+.download-status{margin:12px 0 0;font-size:13px;line-height:1.8;color:var(--gold)}
+.touch-guidance{display:none}
+.right-leaf > .paper-face{pointer-events:none}
+.leaf-fold-target{position:absolute;inset:0;border:0;padding:0;background:transparent;transform:translateZ(0);backface-visibility:visible}
+.leaf-fold-target:focus-visible{outline:2px solid #a58a55;outline-offset:4px}
+.gift-live-page{position:relative;background-color:var(--paper);background-image:var(--embedded-image-4)!important;background-size:100% 100%;background-position:0 0;overflow:visible}
+.paper-face.gift-live-page{position:absolute}
+.gift-pocket-scene{position:absolute;inset:0;isolation:isolate}
+.flat-page:not(.gift-live-page) .gift-pocket-scene{display:none}
+.pocket-card{position:absolute;width:78.57143%;aspect-ratio:180/95;border:0;padding:0;background:#fdfdfa;border-radius:2px;box-shadow:1px 3px 2px #a2978225,0 8px 18px #514a382b;pointer-events:auto;transition:transform 240ms ease}
+.pocket-card img{width:100%;height:100%;display:block;border-radius:inherit;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.pocket-invitation{left:10.714286%;top:20.869565%;z-index:1}
+.pocket-card:hover:not(:disabled){transform:translateY(-5%)}
+.pocket-card.is-extracting{transform:translateY(-48%)}
+.gift-pocket-front{position:absolute;left:3.28571%;width:93.42857%;top:60%;bottom:0;z-index:4;pointer-events:none;background-image:var(--embedded-image-15);background-size:100% 100%;background-repeat:no-repeat;border:0;display:block;box-shadow:0 -1px 1.8px #323d2b14,inset 0 1px 0 #ffffffd9}
+.gifts-disabled .gift-pocket-scene button{pointer-events:none}
+.gifts-disabled .pocket-card:disabled{opacity:1;cursor:default}
+.detail-dialog{color-scheme:light;background:#ecebe5;border:1px solid #b9b19f;border-radius:5px;width:min(1720px,calc(100vw - 28px));max-width:none;height:auto;max-height:94dvh;padding:0;color:#293a3e;box-shadow:0 35px 100px #0008;overflow:auto}
+.detail-dialog::backdrop{background:#03111eea;backdrop-filter:blur(9px)}
+.detail-header{height:72px;padding:0 32px;display:flex;align-items:center;justify-content:space-between;background:#0c2335;color:var(--gold)}
+.detail-header .wordmark{font-size:18px}
+.dialog-close{background:none;border:0;color:#d8d2c2;font-size:11px;display:flex;align-items:center;gap:14px;padding:10px 0}
+.dialog-close span{font-size:27px;line-height:20px;font-weight:200}
+.detail-tabs{display:flex;justify-content:center;gap:24px;padding:0 20px;border-bottom:1px solid #adae9f44;overflow-x:auto}
+.detail-tabs button{padding:20px 0 16px;color:#767d73;background:none;border:0;border-bottom:2px solid transparent;white-space:nowrap;font-size:12px;letter-spacing:.7px}
+.detail-tabs button[aria-selected=true]{color:#745c31;border-bottom-color:#a28a56}
+.detail-canvas{padding:24px;min-height:180px;display:flex;align-items:center;justify-content:center;outline-color:#8e713c}
+.flat-page{width:min(100%,1440px);aspect-ratio:210/115;background-size:100% 100%;background-repeat:no-repeat;box-shadow:1px 2px 2px #99927f44,0 12px 40px #363d351a;background-color:var(--paper)}
+.flat-page.full-inner,.flat-page.full-outer{aspect-ratio:638/115;background-size:100% 100%;background-position:center}
+.flat-page.full-inner{background-image:var(--embedded-image-0)}
+.flat-page.full-outer{background-image:var(--embedded-image-1)}
+.flat-page.panorama{aspect-ratio:425/115;background-image:var(--embedded-image-2);background-size:100% 100%}
+.flat-page.overview{aspect-ratio:16/9;background-image:var(--embedded-image-3);background-size:100% 100%;background-position:center}
+.flat-page.fold-structure{aspect-ratio:16/9;background-image:var(--embedded-image-13);background-size:100% 100%;background-position:center}
+.flat-page.first-open{aspect-ratio:425/115;background-image:var(--embedded-image-16);background-size:100% 100%;background-position:center}
+.detail-caption{margin:5px 0 23px;text-align:center;font-size:10px;color:#777e71;letter-spacing:1px}
+.gift-pages{display:flex;align-items:flex-start;gap:30px;margin:4px 0;justify-content:center;width:100%;padding:0 12px}
+.gift-pages figure{margin:0;width:min(100%,780px);max-width:780px;text-align:center}
+.gift-pages img{width:100%;height:auto;display:block;aspect-ratio:180/95;filter:drop-shadow(0 10px 17px #514a3833)}
+.gift-pages figcaption{font-size:11px;color:#6d7469;letter-spacing:.6px;margin-top:20px}
+.gallery-gift{width:100%;border:0;padding:0;background:none}
+.gift-dialog{width:min(1240px,calc(100vw - 32px));max-width:none;max-height:94dvh;margin:auto;padding:0 34px 20px;overflow:auto;color-scheme:dark;color:#ede8db;background:radial-gradient(ellipse at 70% 0%,#1b3549,transparent 64%),#0a1c2b;border:1px solid #8b79544d;border-radius:5px;box-shadow:0 40px 130px #0008}
+.gift-dialog::backdrop{background:#020b13dd;backdrop-filter:blur(8px)}
+.gift-dialog-header{min-height:68px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule)}
+.gift-dialog-header .wordmark{font-size:17px}
+.gift-dialog-header > button{display:flex;align-items:center;gap:14px;padding:12px 0;border:0;background:none;color:#d8ccb6;font-size:12px}
+.gift-dialog-header > button span{font-size:25px;line-height:1}
+.gift-dialog-intro{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:102px}
+.gift-dialog-intro p{font-size:9px;letter-spacing:2.5px;color:#bda675;margin:0 0 10px}
+.gift-dialog-intro h2{font-family:"Songti SC","Noto Serif CJK SC",serif;font-size:22px;font-weight:400;margin:0}
+.gift-flight{width:min(100%,1080px,calc((94dvh - 276px)*180/95));aspect-ratio:180/95;margin:0 auto;perspective:2200px}
+.gift-flip-surface{position:relative;width:100%;height:100%;display:block;border:0;padding:0;background:none;outline-offset:6px}
+.gift-turner{display:block;position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(0);transition:transform 720ms cubic-bezier(.22,.7,.18,1)}
+.gift-turner.is-back{transform:rotateY(180deg)}
+.gift-turner.no-transition{transition:none}
+.gift-turner img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:3px;box-shadow:0 15px 36px #0004;user-select:none;-webkit-user-drag:none}
+.gift-card-front{transform:translateZ(.4px)}
+.gift-card-back{transform:rotateY(180deg) translateZ(.4px)}
+.gift-dialog-controls{display:flex;align-items:center;justify-content:center;gap:26px;min-height:63px}
+.gift-sides{display:flex;gap:8px}
+.gift-sides button{background:none;border:1px solid #65737a70;padding:8px 14px;color:#a3afb3;font-size:11px;border-radius:2px}
+.gift-sides button[aria-pressed=true]{color:#e0c691;border-color:#ab9265;background:#b79b5b12}
+#giftFlipButton{display:flex;gap:14px;align-items:center;color:#122838;background:#d5bc8b;border:1px solid #d5bc8b;border-radius:2px;padding:10px 17px;font-size:12px}
+#giftFlipButton span{font-size:17px;line-height:1}
+.gift-dialog-caption{margin:0;color:#8ea0aa;text-align:center;font-size:10px;letter-spacing:.6px;line-height:1.8}
+.dimension-overlay{position:absolute;inset:0;z-index:6;pointer-events:none;color:#626b61;opacity:0;visibility:hidden;transition:opacity 220ms ease,visibility 0s linear 220ms}
+.dimension-overlay[data-visible="true"]{opacity:1;visibility:visible;transition:opacity 260ms ease,visibility 0s}
+.dimension-width{position:absolute;height:12px;border-top:1px solid currentColor}
+.dimension-width::before,.dimension-width::after{content:'';position:absolute;top:-5px;width:1px;height:15px;background:currentColor}
+.dimension-width::before{left:0}
+.dimension-width::after{right:0}
+.dimension-ticks{position:absolute;inset:0 0 auto;height:4px;opacity:.6;background:repeating-linear-gradient(to right,currentColor 0 1px,transparent 1px var(--tick-pitch,25px))}
+.dimension-label{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);padding:2px 11px;background:#e6e7e0;color:#535f54;font-size:14px;line-height:1.4;letter-spacing:.7px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dimension-height{position:absolute;width:12px;border-left:1px solid currentColor}
+.dimension-height::before,.dimension-height::after{content:'';position:absolute;left:-5px;width:11px;height:1px;background:currentColor}
+.dimension-height::before{top:0}
+.dimension-height::after{bottom:0}
+.dimension-height .dimension-label{left:0;top:50%;transform:translate(-50%,-50%) rotate(90deg)}
+.noscript{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);padding:12px;background:#0a2137;color:#e7d5b2}
+@media (pointer: coarse), (max-width: 720px){.desktop-guidance{display:none}.touch-guidance{display:inline}}
+@media (max-width: 1050px){.detail-tabs{justify-content:flex-start}.main-controls{gap:14px}.leaf-controls{gap:16px}.control-bar .state-navigation{gap:1px}}
+@media (max-width: 720px){
+  .header-actions .header-caption{display:none}
+  .site-header{height:auto;min-height:96px;flex-wrap:wrap;gap:12px;padding:14px 18px}
+  .header-actions{gap:10px;width:100%}
+  .header-actions .download-button{flex:1;font-size:12px;padding:9px 10px}
+  main{padding-inline:10px}
+  .intro{min-height:98px;align-items:flex-start;padding-top:18px;position:relative}
+  h1{font-size:24px}
+  .specification{position:absolute;right:1px;top:22px;gap:4px}
+  .stage-toolbar{height:48px;padding:0 14px}
+  .viewport{height:410px;min-height:410px}
+  .view-tools{gap:8px}
+  .view-tools button{min-height:38px;padding:8px;font-size:14px}
+  .dimension-label{font-size:13px;padding-inline:8px}
+  .stage-bottom{height:74px;margin-inline:12px;flex-wrap:wrap;gap:0 10px}
+  .stage-hint{order:3;width:100%;justify-content:center;margin-bottom:8px;font-size:10px}
+  .click-icon{display:none}
+  .control-bar{flex-direction:column;gap:16px}
+  .leaf-controls,.main-controls{width:100%;justify-content:center}
+  .control-bar .state-navigation{width:100%;gap:18px;order:3}
+  .detail-dialog{width:calc(100vw - 20px);max-height:calc(100dvh - 30px)}
+  .detail-header{height:60px;padding:0 18px}
+  .detail-canvas{padding:18px 12px}
+  .gift-dialog{width:calc(100vw - 16px);padding:0 14px 16px}
+  .gift-flight{width:min(100%,calc((94dvh - 286px)*180/95))}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wordmark"><svg aria-hidden="true" width="24" height="17" viewBox="0 0 28 20" style="margin-right:10px"><path d="M1.5 4.2L9.2 1.8V15.8L1.5 18.2Z" fill="currentColor"/><path d="M10.4 1.8L17.6 4.2V18.2L10.4 15.8Z" fill="currentColor" opacity="0.62"/><path d="M18.8 4.2L26.5 1.8V15.8L18.8 18.2Z" fill="currentColor"/></svg>FORMA</div>
+    <div class="header-actions">
+      <span class="header-caption">FORMA 器物家族 · 原创交互折页</span>
+      <a id="offlineDownload" class="download-button" href="#" data-download-self download="FORMA_器物家族_交互折页预览.html">下载离线预览<span aria-hidden="true">↓</span></a>
+      <a id="overviewExport" class="download-button artwork-download" href="#" title="导出 3840 × 2160 综合展示图">导出4K综合图<span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+
+  <main>
+    <p id="downloadStatus" class="download-status" role="status" aria-live="polite" hidden></p>
+    <div class="intro">
+      <div>
+        <p class="eyebrow">FORMA OBJECT COLLECTION</p>
+        <h1>包裹卡翻折预览</h1>
+      </div>
+      <div class="specification">
+        <span class="material"><i aria-hidden="true"></i>白色棉纹纸</span>
+        <span id="previewSummary">合拢 210 × 115 mm</span>
+      </div>
+    </div>
+
+    <section class="preview" id="preview" aria-label="三折包裹卡交互预览">
+      <div class="stage-toolbar">
+        <p class="state-label"><i aria-hidden="true"></i><span id="stateLabel">合拢</span></p>
+        <button id="fullscreenButton" class="icon-button" type="button" title="全屏预览" aria-label="全屏预览"><span class="fullscreen-icon" aria-hidden="true"></span></button>
+      </div>
+
+      <div class="viewport" id="viewport">
+        <div class="dimension-overlay" id="dimensionOverlay" data-visible="false" role="group" aria-label="手册尺寸标注" aria-hidden="true">
+          <div class="dimension-width" id="widthRuler"><span class="dimension-ticks" aria-hidden="true"></span><span class="dimension-label" id="widthDimension">210 mm</span></div>
+          <div class="dimension-height" id="heightRuler"><span class="dimension-label">115 mm</span></div>
+        </div>
+        <div class="floor-shadow" id="floorShadow" aria-hidden="true"></div>
+        <div class="book" id="book">
+          <div class="panel center-panel">
+            <span class="paper-face inside middle" role="img" aria-label="中页，器物的初心"></span>
+            <span class="paper-face outside outer-middle" aria-hidden="true"></span>
+          </div>
+
+          <div class="fold-bridge fold-bridge-left" id="leftBridge" role="group" aria-label="5毫米外折缓冲带">
+            <span class="hinge-face hinge-inside hinge-outer-inside" aria-hidden="true"></span>
+            <span class="hinge-face hinge-outside hinge-outer-outside" aria-hidden="true"></span>
+            <button class="panel leaf left-leaf" id="leftLeaf" type="button" aria-label="向左翻开封面" aria-expanded="false">
+              <span class="paper-face inside inner-left" aria-hidden="true"></span>
+              <span class="paper-face outside cover" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="fold-bridge fold-bridge-right" id="rightBridge" role="group" aria-label="3毫米内折缓冲带">
+            <span class="hinge-face hinge-inside hinge-inner-inside" aria-hidden="true"></span>
+            <span class="hinge-face hinge-outside hinge-inner-outside" aria-hidden="true"></span>
+            <div class="panel leaf right-leaf" id="rightLeaf" role="group" aria-label="右折页产品续页与内侧随卡礼遇">
+              <button class="leaf-fold-target" id="rightFoldButton" type="button" aria-label="向右展开内折页" aria-expanded="false" tabindex="-1"></button>
+              <div class="paper-face inside inner-right gift-live-page gifts-disabled" id="giftFace" data-gift-pocket aria-label="完全展开最右页，随卡创意夹卡卡袋"></div>
+              <span class="paper-face outside products-continuation" role="img" aria-label="第一折右页，器物家族05至08"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="view-tools" id="viewTools" aria-label="预览工具">
+        <button id="reverseButton" type="button"><span class="turn-icon" aria-hidden="true">↻</span><span id="reverseLabel">翻看背面</span></button>
+        <span class="tool-separator" aria-hidden="true"></span>
+        <button id="detailButton" type="button">查看平面稿<span class="diagonal-arrow" aria-hidden="true">↗</span></button>
+      </div>
+
+      <div class="stage-bottom">
+        <span class="paper-size" id="paperSize">210 × 115 mm</span>
+        <span class="stage-hint" id="stageHint"><span class="click-icon" aria-hidden="true"></span><span id="hintText">点击封面，向左翻开</span></span>
+        <div class="zoom-controls" role="group" aria-label="手册缩放">
+          <button id="zoomOut" type="button" aria-label="缩小手册" title="缩小手册">−</button>
+          <output id="zoomValue" aria-label="当前缩放比例">100%</output>
+          <button id="zoomIn" type="button" aria-label="放大手册" title="放大手册">＋</button>
+          <button id="fitButton" type="button" class="fit-button">适应窗口</button>
+        </div>
+      </div>
+
+      <div class="fullscreen-controls">
+        <button type="button" id="fullscreenNext">完整展开 <span aria-hidden="true">→</span></button>
+        <button type="button" id="fullscreenClose">合拢</button>
+      </div>
+    </section>
+
+    <div class="control-bar">
+      <div class="leaf-controls">
+        <button id="leftButton" type="button"><span class="arrow arrow-left" aria-hidden="true"></span><span id="leftLabel">翻开左页</span></button>
+        <span class="control-divider" aria-hidden="true"></span>
+        <button id="rightButton" type="button" disabled><span id="rightLabel">翻开右页</span><span class="arrow arrow-right" aria-hidden="true"></span></button>
+      </div>
+      <nav class="state-navigation" aria-label="选择展开状态">
+        <button type="button" data-step="0" aria-current="step"><span class="step-line" aria-hidden="true"></span>合拢</button>
+        <button type="button" data-step="1"><span class="step-line" aria-hidden="true"></span>左页打开</button>
+        <button type="button" data-step="2"><span class="step-line" aria-hidden="true"></span>完全展开</button>
+      </nav>
+      <div class="main-controls">
+        <button id="demoButton" class="quiet-button" type="button"><span class="play-icon" id="demoIcon" aria-hidden="true"></span><span id="demoLabel">演示一次</span></button>
+        <button id="closeButton" class="quiet-button close-button" type="button" disabled>合拢</button>
+        <button id="openButton" class="primary-button" type="button"><span id="openLabel">完整展开</span><span class="arrow arrow-right" aria-hidden="true"></span></button>
+      </div>
+    </div>
+
+    <p class="keyboard-hint"><span class="desktop-guidance">点击卡片或按钮翻页 · 滚轮在光标处缩放 · 键盘 <kbd>←</kbd> <kbd>→</kbd> 也可操作</span><span class="touch-guidance">轻点翻页 · 双指缩放 · 放大后单指拖动</span></p>
+    <p class="showcase-credit">原创无版权风险展示版 · 交互折页结构灵感源于现代极简包装说明卡 · 品牌 FORMA、全部产品图像与文案均为原创演示素材</p>
+    <p class="sr-only" id="announcement" aria-live="polite"></p>
+    <p class="asset-error" id="assetError" role="alert" hidden>图片暂未加载完整，请刷新页面后重试。</p>
+  </main>
+
+  <dialog class="detail-dialog" id="detailDialog" aria-label="查看包裹卡平面稿">
+    <div class="detail-header">
+      <span class="wordmark"><svg aria-hidden="true" width="22" height="16" viewBox="0 0 28 20" style="margin-right:10px"><path d="M1.5 4.2L9.2 1.8V15.8L1.5 18.2Z" fill="currentColor"/><path d="M10.4 1.8L17.6 4.2V18.2L10.4 15.8Z" fill="currentColor" opacity="0.62"/><path d="M18.8 4.2L26.5 1.8V15.8L18.8 18.2Z" fill="currentColor"/></svg>FORMA</span>
+      <button type="button" id="closeDetail" class="dialog-close" aria-label="关闭平面稿">关闭<span aria-hidden="true">×</span></button>
+    </div>
+    <div class="detail-tabs" role="tablist" aria-label="选择平面稿页面">
+      <button type="button" role="tab" data-detail="overview" aria-selected="false" aria-controls="detailPanel" id="detail-overview" tabindex="-1">综合展示</button>
+      <button type="button" role="tab" data-detail="firstSpread" aria-selected="false" aria-controls="detailPanel" id="detail-firstSpread" tabindex="-1">第一折器物家族</button>
+      <button type="button" role="tab" data-detail="structure" aria-selected="false" aria-controls="detailPanel" id="detail-structure" tabindex="-1">折位结构</button>
+      <button type="button" role="tab" data-detail="innerSpread" aria-selected="false" aria-controls="detailPanel" id="detail-innerSpread" tabindex="-1">完整内页</button>
+      <button type="button" role="tab" data-detail="outerSpread" aria-selected="false" aria-controls="detailPanel" id="detail-outerSpread" tabindex="-1">完整背面</button>
+      <button type="button" role="tab" data-detail="cover" aria-selected="true" aria-controls="detailPanel" id="detail-cover">封面</button>
+      <button type="button" role="tab" data-detail="products" aria-selected="false" aria-controls="detailPanel" id="detail-products" tabindex="-1">器物家族01—04</button>
+      <button type="button" role="tab" data-detail="productsRight" aria-selected="false" aria-controls="detailPanel" id="detail-productsRight" tabindex="-1">器物家族05—08</button>
+      <button type="button" role="tab" data-detail="founder" aria-selected="false" aria-controls="detailPanel" id="detail-founder" tabindex="-1">器物的初心</button>
+      <button type="button" role="tab" data-detail="back" aria-selected="false" aria-controls="detailPanel" id="detail-back" tabindex="-1">封底</button>
+      <button type="button" role="tab" data-detail="panorama" aria-selected="false" aria-controls="detailPanel" id="detail-panorama" tabindex="-1">封面与封底</button>
+      <button type="button" role="tab" data-detail="gifts" aria-selected="false" aria-controls="detailPanel" id="detail-gifts" tabindex="-1">随卡礼遇</button>
+      <button type="button" role="tab" data-detail="inserts" aria-selected="false" aria-controls="detailPanel" id="detail-inserts" tabindex="-1">夹页详情</button>
+    </div>
+    <div class="detail-canvas" id="detailPanel" role="tabpanel" aria-labelledby="detail-cover" tabindex="0">
+      <div class="flat-page cover" id="flatPage" role="img" aria-label="白色棉纹纸封面平面稿" data-gift-pocket></div>
+      <div class="gift-pages" id="giftPages" hidden>
+        <figure><button type="button" class="gallery-gift" data-open-gift="invitation" aria-label="查看随卡创意贴纸卡正反面"><img data-inline-asset="card-front.svg" alt="FORMA 原创创意贴纸卡横版正面"></button><figcaption>原创创意贴纸卡 · 点击查看正反面</figcaption></figure>
+      </div>
+    </div>
+    <p class="detail-caption" id="detailCaption">210 × 115 mm · 白色棉纹纸封面</p>
+  </dialog>
+
+  <template id="giftPocketTemplate">
+    <div class="gift-pocket-scene">
+      <button type="button" class="pocket-card pocket-invitation" data-open-gift="invitation" aria-label="抽出原创创意卡，查看正反面"><img data-inline-asset="card-front.svg" alt="横版原创创意贴纸卡"></button>
+      <div class="gift-pocket-front" role="img" aria-label="Form, unfolded. 让克制的设计，在指尖慢慢展开。"></div>
+    </div>
+  </template>
+
+  <div hidden aria-hidden="true" id="giftArtwork">
+    <img id="artInvitationFront" data-inline-asset="card-front.svg" alt="">
+    <img id="artInvitationBack" data-inline-asset="card-back.svg" alt="">
+  </div>
+
+  <dialog id="giftDialog" class="gift-dialog" aria-labelledby="giftDialogTitle" data-animation="closed">
+    <header class="gift-dialog-header"><span class="wordmark"><svg aria-hidden="true" width="22" height="16" viewBox="0 0 28 20" style="margin-right:10px"><path d="M1.5 4.2L9.2 1.8V15.8L1.5 18.2Z" fill="currentColor"/><path d="M10.4 1.8L17.6 4.2V18.2L10.4 15.8Z" fill="currentColor" opacity="0.62"/><path d="M18.8 4.2L26.5 1.8V15.8L18.8 18.2Z" fill="currentColor"/></svg>FORMA</span><button id="returnGift" type="button">收回卡袋 <span aria-hidden="true">×</span></button></header>
+    <div class="gift-dialog-intro"><div><p>CRAFT, UNFOLDED.</p><h2 id="giftDialogTitle">原创贴纸创意卡 · Forma Lens 01</h2></div></div>
+    <div id="giftFlight" class="gift-flight"><button id="giftFlipSurface" class="gift-flip-surface" type="button" aria-label="翻至背面"><span class="gift-turner" id="giftTurner"><img id="giftFront" class="gift-card-front" alt="原创创意贴纸卡正面"><img id="giftBack" class="gift-card-back" alt="FORMA Lens 01 限定背面"></span></button></div>
+    <div class="gift-dialog-controls"><div class="gift-sides" role="group" aria-label="选择卡片正反面"><button type="button" data-gift-side="front" aria-pressed="true">正面</button><button type="button" data-gift-side="back" aria-pressed="false">背面</button></div><button id="giftFlipButton" type="button">翻至背面 <span aria-hidden="true">↻</span></button></div>
+    <p class="gift-dialog-caption" id="giftCaption">180 × 95 mm · 正面 · 点击卡片可翻面</p>
+  </dialog>
+  <noscript><p class="noscript">请启用浏览器 JavaScript，查看左右翻折动效。</p></noscript>
+
+<script>
+(() => {
+const offlineDocumentSnapshot=window.__GT_OFFLINE_SOURCE__ || '<!doctype html>\n'+document.documentElement.outerHTML;
+const offlineArtwork={"card-front.svg": "__GT_RESOURCE_17__", "card-back.svg": "__GT_RESOURCE_18__"};
+for(const root of [document,...Array.from(document.querySelectorAll('template'),t=>t.content)]) for(const img of root.querySelectorAll('[data-inline-asset]')) img.src=offlineArtwork[img.dataset.inlineAsset];
+const MIN_ZOOM = 0.75;
+const MAX_ZOOM = 6;
+const clampZoom = (value) => Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, value));
+
+function attachManualGestures(element, {
+  getView, onChange, isBusy = () => false, onStart = () => {},
+  onActive = () => {}, now = () => performance.now(),
+  pointerEvents = typeof globalThis.PointerEvent === 'function',
+}) {
+  const contacts = new Map();
+  const listeners = [];
+  let gesture = null;
+  let blockClickUntil = 0;
+
+  function listen(type, callback, options) {
+    element.addEventListener(type, callback, options);
+    listeners.push([type, callback, options]);
+  }
+  function snapshot() {
+    const view = getView();
+    return { zoom: view.zoom, pan: { ...view.pan } };
+  }
+  function capture() {
+    if (!pointerEvents) return;
+    for (const id of contacts.keys()) {
+      try { element.setPointerCapture(id); } catch {}
+    }
+  }
+  function blockClick() { blockClickUntil = now() + 500; }
+  function rebase(continuing = false) {
+    const points = [...contacts.values()];
+    if (points.length >= 2) {
+      const [a, b] = points;
+      const bounds = element.getBoundingClientRect();
+      gesture = {
+        kind: 'pinch', view: snapshot(), moved: true,
+        center: { x: bounds.left + bounds.width / 2, y: bounds.top + bounds.height / 2 - 6 },
+        distance: Math.max(8, Math.hypot(b.x - a.x, b.y - a.y)),
+        midpoint: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 },
+      };
+      capture(); blockClick(); onActive('pinching');
+    } else if (points.length === 1) {
+      gesture = { kind: 'pan', view: snapshot(), origin: points[0], moved: continuing };
+      onActive(continuing ? 'panning' : null);
+    } else {
+      gesture = null; onActive(null);
+    }
+  }
+  function move(event) {
+    if (!gesture || isBusy()) return;
+    const points = [...contacts.values()];
+    if (gesture.kind === 'pinch' && points.length >= 2) {
+      const [a, b] = points;
+      const midpoint = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      const distance = Math.hypot(b.x - a.x, b.y - a.y);
+      const zoom = clampZoom(gesture.view.zoom * distance / gesture.distance);
+      const ratio = zoom / gesture.view.zoom;
+      onChange({
+        zoom,
+        pan: {
+          x: midpoint.x - gesture.center.x - (gesture.midpoint.x - gesture.center.x - gesture.view.pan.x) * ratio,
+          y: midpoint.y - gesture.center.y - (gesture.midpoint.y - gesture.center.y - gesture.view.pan.y) * ratio,
+        },
+      });
+      blockClick();
+      if (event.cancelable) event.preventDefault();
+      return;
+    }
+    if (points.length !== 1) return;
+    const dx = points[0].x - gesture.origin.x;
+    const dy = points[0].y - gesture.origin.y;
+    if (!gesture.moved && Math.hypot(dx, dy) <= 5) return;
+    gesture.moved = true; capture(); onActive('panning'); blockClick();
+    if (gesture.view.zoom > 1) {
+      onChange({ zoom: gesture.view.zoom, pan: { x: gesture.view.pan.x + dx, y: gesture.view.pan.y + dy } });
+    }
+    if (event.cancelable) event.preventDefault();
+  }
+  function finish(ids) {
+    if (!ids.some((id) => contacts.has(id))) return;
+    const moved = Boolean(gesture?.moved);
+    if (moved) blockClick();
+    for (const id of ids) contacts.delete(id);
+    rebase(moved);
+  }
+  if (pointerEvents) {
+    listen('pointerdown', (event) => {
+      if (event.button !== 0 || isBusy() || contacts.size >= 2) return;
+      if (!contacts.size) onStart();
+      contacts.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      rebase();
+      if (contacts.size > 1 && event.cancelable) event.preventDefault();
+    });
+    listen('pointermove', (event) => {
+      if (!contacts.has(event.pointerId)) return;
+      contacts.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      move(event);
+    });
+    listen('pointerup', (event) => finish([event.pointerId]));
+    listen('pointercancel', (event) => finish([event.pointerId]));
+    listen('lostpointercapture', (event) => { if (event.target === element) finish([event.pointerId]); });
+  } else {
+    listen('touchstart', (event) => {
+      if (isBusy()) return;
+      if (!contacts.size) onStart();
+      for (const point of Array.from(event.changedTouches)) {
+        if (contacts.size >= 2) break;
+        contacts.set(point.identifier, { x: point.clientX, y: point.clientY });
+      }
+      rebase();
+      if (contacts.size > 1 && event.cancelable) event.preventDefault();
+    }, { passive: false });
+    listen('touchmove', (event) => {
+      for (const point of Array.from(event.changedTouches)) {
+        if (contacts.has(point.identifier)) contacts.set(point.identifier, { x: point.clientX, y: point.clientY });
+      }
+      move(event);
+    }, { passive: false });
+    for (const type of ['touchend', 'touchcancel']) {
+      listen(type, (event) => finish(Array.from(event.changedTouches, (point) => point.identifier)));
+    }
+    listen('mousedown', (event) => {
+      if (event.button !== 0 || isBusy() || contacts.size) return;
+      contacts.set('mouse', { x: event.clientX, y: event.clientY });
+      rebase();
+    });
+    listen('mousemove', (event) => {
+      if (!contacts.has('mouse')) return;
+      contacts.set('mouse', { x: event.clientX, y: event.clientY });
+      move(event);
+    });
+    listen('mouseup', () => finish(['mouse']));
+    listen('mouseleave', () => finish(['mouse']));
+  }
+  listen('click', (event) => {
+    if (gesture?.moved || now() < blockClickUntil) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  }, true);
+  return {
+    reset() {
+      if (gesture?.moved) blockClick();
+      const ids = [...contacts.keys()];
+      contacts.clear(); gesture = null; onActive(null);
+      if (pointerEvents) for (const id of ids) { try { element.releasePointerCapture(id); } catch {} }
+    },
+    destroy() {
+      this.reset();
+      for (const args of listeners) element.removeEventListener(...args);
+    },
+  };
+}
+
+function attachGiftCards({ reducedMotion, onBusyChange = () => {}, onStart = () => {} }) {
+  const get = (id) => document.getElementById(id);
+  const dialog = get('giftDialog');
+  const flight = get('giftFlight');
+  const turner = get('giftTurner');
+  const template = get('giftPocketTemplate');
+  const bookFace = get('giftFace');
+  const kinds = {
+    invitation: { title: '原创贴纸创意卡 · Forma Lens 01', short: '原创创意卡', front: 'artInvitationFront', back: 'artInvitationBack' },
+  };
+  let currentKind = 'invitation';
+  let isBack = false;
+  let busy = false;
+  let activeTrigger = null;
+  let sourceRoot = null;
+  let liftAnimation = null;
+  let bookEnabled;
+
+  for (const host of document.querySelectorAll('[data-gift-pocket]')) {
+    host.append(template.content.cloneNode(true));
+  }
+  function setBusy(value) {
+    busy = value;
+    for (const button of dialog.querySelectorAll('button')) button.disabled = value;
+    onBusyChange(value);
+  }
+  async function animate(element, frames, duration, options = {}) {
+    if (reducedMotion.matches || !element.animate) return;
+    const animation = element.animate(frames, { duration, easing: 'cubic-bezier(.2,.76,.2,1)', ...options });
+    await animation.finished.catch(() => {});
+  }
+  function restoreTrigger() {
+    liftAnimation?.cancel(); liftAnimation = null;
+    if (!activeTrigger) return;
+    activeTrigger.style.visibility = '';
+    activeTrigger.classList.remove('is-extracting');
+  }
+  function findTrigger(kind, original) {
+    const root = original?.closest('[data-gift-pocket]') || sourceRoot;
+    return root?.querySelector(`.pocket-card[data-open-gift="${kind}"]`) || original;
+  }
+  function setFace(back, immediate = false) {
+    isBack = back;
+    if (immediate) turner.classList.add('no-transition');
+    turner.classList.toggle('is-back', isBack);
+    dialog.dataset.side = isBack ? 'back' : 'front';
+    const label = isBack ? '翻至正面' : '翻至背面';
+    get('giftFlipButton').firstChild.textContent = label + ' ';
+    get('giftFlipSurface').setAttribute('aria-label', label);
+    get('giftCaption').textContent = `180 × 95 mm · ${isBack ? '背面（Forma Lens 01）' : '正面（贴纸创意卡）'} · 点击卡片可翻面`;
+    for (const button of dialog.querySelectorAll('[data-gift-side]')) {
+      button.setAttribute('aria-pressed', String((button.dataset.giftSide === 'back') === isBack));
+    }
+    if (immediate) { turner.getBoundingClientRect(); turner.classList.remove('no-transition'); }
+  }
+  function showKind(kind) {
+    currentKind = kind;
+    const card = kinds[kind];
+    get('giftDialogTitle').textContent = card.title;
+    get('giftFront').src = get(card.front).getAttribute('src');
+    get('giftBack').src = get(card.back).getAttribute('src');
+    get('giftFront').alt = card.short + '横版正面';
+    get('giftBack').alt = card.short + '横版背面';
+    dialog.dataset.card = kind;
+    setFace(false, true);
+  }
+  function flightFrom(origin) {
+    const target = flight.getBoundingClientRect();
+    return `translate(${origin.left + origin.width/2 - target.left - target.width/2}px, ${origin.top + origin.height/2 - target.top - target.height/2}px) scale(${origin.width/target.width}, ${origin.height/target.height})`;
+  }
+  async function open(kind, original) {
+    if (busy || !kinds[kind]) return;
+    onStart();
+    if (dialog.open) return;
+    sourceRoot = original?.closest('[data-gift-pocket]') || original?.closest('#giftPages');
+    activeTrigger = findTrigger(kind, original);
+    setBusy(true);
+    dialog.dataset.animation = 'lifting';
+    try {
+      if (activeTrigger?.classList.contains('pocket-card')) {
+        activeTrigger.classList.add('is-extracting');
+        if (!reducedMotion.matches && activeTrigger.animate) {
+          liftAnimation = activeTrigger.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-48%)' }], { duration: 420, easing: 'cubic-bezier(.2,.76,.2,1)', fill: 'forwards' });
+          await liftAnimation.finished.catch(() => {});
+        }
+      }
+      const origin = activeTrigger?.getBoundingClientRect();
+      showKind(kind);
+      dialog.showModal();
+      dialog.dataset.animation = 'opening';
+      if (activeTrigger) activeTrigger.style.visibility = 'hidden';
+      if (origin?.width && origin?.height) {
+        await animate(flight, [{ transform: flightFrom(origin) }, { transform: 'none' }], 520);
+      }
+      dialog.dataset.animation = 'idle';
+    } finally { setBusy(false); }
+  }
+  async function close() {
+    if (!dialog.open || busy) return;
+    setBusy(true);
+    dialog.dataset.animation = 'closing';
+    try {
+      const origin = activeTrigger?.getBoundingClientRect();
+      if (origin?.width && origin?.height) {
+        await animate(flight, [{ transform: 'none' }, { transform: flightFrom(origin) }], 400);
+      }
+      dialog.close();
+      if (activeTrigger) activeTrigger.style.visibility = '';
+      if (activeTrigger?.classList.contains('pocket-card')) {
+        liftAnimation?.cancel(); liftAnimation = null;
+        activeTrigger.classList.remove('is-extracting');
+        await animate(activeTrigger, [{ transform: 'translateY(-48%)' }, { transform: 'translateY(0)' }], 320);
+      }
+      restoreTrigger();
+      dialog.dataset.animation = 'closed';
+    } finally {
+      setBusy(false);
+      activeTrigger?.focus({ preventScroll: true });
+    }
+  }
+  function flip(back = !isBack) {
+    if (busy || !dialog.open || back === isBack) return;
+    setFace(back);
+  }
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest?.('[data-open-gift]');
+    if (!button || button.disabled) return;
+    event.preventDefault(); event.stopPropagation();
+    void open(button.dataset.openGift, button);
+  });
+  get('returnGift').addEventListener('click', () => void close());
+  get('giftFlipSurface').addEventListener('click', () => flip());
+  get('giftFlipButton').addEventListener('click', () => flip());
+  for (const button of dialog.querySelectorAll('[data-gift-side]')) {
+    button.addEventListener('click', () => flip(button.dataset.giftSide === 'back'));
+  }
+  dialog.addEventListener('cancel', (event) => { event.preventDefault(); void close(); });
+  dialog.addEventListener('click', (event) => { if (event.target === dialog) void close(); });
+  dialog.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault(); event.stopPropagation();
+    flip(event.key === 'ArrowRight');
+  });
+  return {
+    isOpen: () => dialog.open,
+    open: (kind, original) => open(kind, original),
+    setBookEnabled(value) {
+      if (value === bookEnabled) return;
+      bookEnabled = value;
+      bookFace.classList.toggle('gifts-disabled', !value);
+      for (const button of bookFace.querySelectorAll('button')) button.disabled = !value;
+    },
+  };
+}
+
+function saveFile(blob, filename) {
+  const link = document.createElement('a');
+  const url = URL.createObjectURL(blob);
+  link.href = url; link.download = filename;
+  document.body.append(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+function attachDownloads({ offlineDocument = null } = {}) {
+  const offline = document.getElementById('offlineDownload');
+  const overviewBtn = document.getElementById('overviewExport');
+  const status = document.getElementById('downloadStatus');
+  const announce = (message) => { if (!status) return; status.hidden = false; status.textContent = message; };
+  if (offline) {
+    let offlineBusy = false;
+    offline.addEventListener('click', async (event) => {
+      event.preventDefault();
+      if (offlineBusy) return;
+      offlineBusy = true; offline.setAttribute('aria-disabled', 'true');
+      announce('正在准备离线预览，请稍候…');
+      try {
+        saveFile(new Blob([offlineDocument], { type: 'text/html;charset=utf-8' }), 'FORMA_器物家族_交互折页预览.html');
+        announce('离线预览已开始下载，保存后可直接用浏览器打开。');
+      } catch {
+        announce('离线预览下载未完成，请重试。');
+      } finally { offlineBusy = false; offline.removeAttribute('aria-disabled'); }
+    });
+  }
+  if (overviewBtn) {
+    let exportBusy = false;
+    overviewBtn.addEventListener('click', (event) => {
+      event.preventDefault();
+      if (exportBusy) return;
+      exportBusy = true; overviewBtn.setAttribute('aria-disabled', 'true');
+      announce('正在渲染 3840 × 2160 综合展示图，请稍候…');
+      const style = getComputedStyle(document.documentElement).getPropertyValue('--embedded-image-3').trim();
+      const url = style.slice(4, -1).replace(/^["']|["']$/g, '');
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 3840; canvas.height = 2160;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, 3840, 2160);
+        canvas.toBlob((blob) => {
+          if (blob) { saveFile(blob, 'FORMA_器物家族_4K综合展示图.png'); announce('4K 综合展示图已导出。'); }
+          else announce('导出未完成，请重试。');
+          exportBusy = false; overviewBtn.removeAttribute('aria-disabled');
+        }, 'image/png');
+      };
+      img.onerror = () => { announce('导出未完成，请重试。'); exportBusy = false; overviewBtn.removeAttribute('aria-disabled'); };
+      img.src = url;
+    });
+  }
+}
+
+const get = (id) => document.getElementById(id);
+const book = get('book');
+const leftLeaf = get('leftLeaf');
+const rightLeaf = get('rightLeaf');
+const leftBridge = get('leftBridge');
+const rightBridge = get('rightBridge');
+const rightFoldButton = get('rightFoldButton');
+const viewport = get('viewport');
+const preview = get('preview');
+const viewTools = get('viewTools');
+const dimensionOverlay = get('dimensionOverlay');
+const widthRuler = get('widthRuler');
+const heightRuler = get('heightRuler');
+const detailDialog = get('detailDialog');
+const stepButtons = [...document.querySelectorAll('[data-step]')];
+const detailTabs = [...document.querySelectorAll('[data-detail]')];
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const width = 520;
+const height = width * 115 / 210;
+const outerBuffer = width * 5 / 210;
+const innerBuffer = width * 3 / 210;
+const model = { left: 0, right: 0, turn: 0 };
+
+let step = 0;
+let requestedStep = 0;
+let wantsOutside = false;
+let moving = false;
+let animationActive = false;
+let demo = null;
+let settleCallbacks = [];
+let selectedDetail = 'cover';
+let manualZoom = 1;
+const pan = { x: 0, y: 0 };
+let manualGestures;
+let giftControls;
+let cardBusy = false;
+let dimensionFrame = null;
+const touchInput = matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;
+
+const descriptions = [
+  { label: '合拢', hint: '点击封面，向左翻开', size: '210 × 115 mm', length: 210, summary: '合拢 210 × 115 mm' },
+  { label: '左页打开', hint: '点击右页，继续向右展开', size: '总长 425 mm', length: 425, summary: '两页总长 425 mm · 含 5 mm 缓冲带' },
+  { label: '完全展开', hint: '点击左右页，可向内合拢', size: '总长 638 mm', length: 638, summary: '三页总长 638 mm · 含 3 mm / 5 mm 缓冲带' },
+];
+
+function layoutAnnotations() {
+  const stage = viewport.getBoundingClientRect();
+  if (!animationActive || !dimensionFrame) {
+    const measuredStep = model.left < 0.5 ? 0 : model.right < 0.5 ? 1 : 2;
+    const center = book.querySelector('.center-panel');
+    const panels = measuredStep === 0 ? [model.turn > 0.5 ? center : leftLeaf] :
+      measuredStep === 1 ? [leftLeaf, rightLeaf] : [leftLeaf, center, rightLeaf];
+    const boxes = panels.map((panel) => panel.getBoundingClientRect());
+    const left = Math.min(...boxes.map((box) => box.left)) - stage.left;
+    const right = Math.max(...boxes.map((box) => box.right)) - stage.left;
+    const top = Math.min(...boxes.map((box) => box.top)) - stage.top;
+    const bottom = Math.max(...boxes.map((box) => box.bottom)) - stage.top;
+    dimensionFrame = { left, right, top, bottom, length: descriptions[measuredStep].length };
+  }
+  const frame = dimensionFrame;
+  widthRuler.style.left = `${frame.left}px`;
+  widthRuler.style.top = `${frame.top - 28}px`;
+  widthRuler.style.width = `${frame.right - frame.left}px`;
+  widthRuler.style.setProperty('--tick-pitch', `${(frame.right - frame.left) * 10 / frame.length}px`);
+  heightRuler.style.left = `${frame.right + 24}px`;
+  heightRuler.style.top = `${frame.top}px`;
+  heightRuler.style.height = `${frame.bottom - frame.top}px`;
+  const controlsHeight = viewTools.offsetHeight;
+  const controlsTop = Math.max(10, Math.min(frame.bottom + 16, viewport.clientHeight - controlsHeight - 10));
+  viewTools.style.top = `${viewport.offsetTop + controlsTop}px`;
+}
+
+function updateDimensions() {
+  const folded = Math.abs(model.left - Number(step >= 1)) < 0.001 && Math.abs(model.right - Number(step >= 2)) < 0.001;
+  const visible = step === requestedStep && folded;
+  const info = descriptions[step];
+  dimensionOverlay.dataset.visible = String(visible);
+  dimensionOverlay.dataset.step = String(step);
+  dimensionOverlay.setAttribute('aria-hidden', String(!visible));
+  dimensionOverlay.setAttribute('aria-label', step === 0 ? '合拢尺寸：宽210毫米，高115毫米' : `${step === 1 ? '左右两页' : '左中右三页'}总长${info.length}毫米`);
+  get('widthDimension').textContent = `${info.length} mm`;
+  heightRuler.hidden = step !== 0;
+  heightRuler.setAttribute('aria-hidden', String(step !== 0 || !visible));
+  get('previewSummary').textContent = info.summary;
+  layoutAnnotations();
+}
+
+viewport.addEventListener('wheel', e => {
+  if (moving || cardBusy) return;
+  e.preventDefault(); stopDemo(); manualGestures?.reset();
+  const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?viewport.clientHeight:1);
+  const next=clampZoom(manualZoom*Math.exp(-Math.max(-180,Math.min(180,delta))*.0017)), ratio=next/manualZoom;
+  const bounds=viewport.getBoundingClientRect(),x=e.clientX-bounds.left-viewport.clientWidth/2,y=e.clientY-bounds.top-(viewport.clientHeight/2-6);
+  pan.x=x-(x-pan.x)*ratio; pan.y=y-(y-pan.y)*ratio; manualZoom=next;
+  render(); updateZoomControls();
+}, {passive:false});
+
+function render() {
+  const openWidth = width + model.left * (width + outerBuffer) + model.right * (width + innerBuffer);
+  const sideAllowance = (model.left < 0.01 && model.right < 0.01) ? 96 : (viewport.clientWidth < 600 ? 32 : 44);
+  const availableWidth = viewport.clientWidth - sideAllowance;
+  const availableHeight = Math.max(180, viewport.clientHeight - (viewport.clientWidth < 720 ? 152 : 116));
+  const naturalScale = viewport.clientWidth < 720 ? 1.12 : 1.8;
+  const fit = Math.min(naturalScale, availableWidth / openWidth, availableHeight / height);
+  const zoom = fit * manualZoom;
+  const limitX = Math.max(0, (openWidth * zoom - availableWidth) / 2, availableWidth / 2 * Math.abs(manualZoom - 1));
+  const limitY = Math.max(0, (height * zoom - availableHeight) / 2, availableHeight / 2 * Math.abs(manualZoom - 1));
+  pan.x = Math.max(-limitX, Math.min(limitX, pan.x));
+  pan.y = Math.max(-limitY, Math.min(limitY, pan.y));
+  const shift = (model.left * (width + outerBuffer) - model.right * (width + innerBuffer)) / 2;
+
+  book.style.setProperty("--page-width", `${width * zoom}px`);
+  book.style.setProperty("--page-height", `${height * zoom}px`);
+  book.style.setProperty('--left-buffer', `${outerBuffer * zoom}px`);
+  book.style.setProperty('--right-buffer', `${innerBuffer * zoom}px`);
+  book.style.transform = `translate3d(${shift * zoom + pan.x}px,${pan.y - 6}px,0) rotateY(${model.turn * 180}deg)`;
+  leftBridge.style.transform = `rotateY(${90 * (1 - model.left)}deg)`;
+  rightBridge.style.transform = `rotateY(${-90 * (1 - model.right)}deg)`;
+  leftLeaf.style.transform = `rotateY(${90 * (1 - model.left)}deg)`;
+  rightLeaf.style.transform = `rotateY(${-90 * (1 - model.right)}deg)`;
+  leftLeaf.style.setProperty('--crease-shade', (0.04 + Math.sin(model.left * Math.PI) * 0.26).toFixed(3));
+  rightLeaf.style.setProperty('--crease-shade', (0.04 + Math.sin(model.right * Math.PI) * 0.26).toFixed(3));
+
+  const shadow = get('floorShadow');
+  shadow.style.width = `${openWidth * zoom}px`;
+  shadow.style.height = `${height * zoom * 0.87}px`;
+  shadow.style.opacity = String(0.70 - Math.sin(Math.max(model.left, model.right) * Math.PI) * 0.25);
+  shadow.style.transform = `translate3d(${pan.x}px,${pan.y}px,0) translate(-50%,-42%)`;
+  viewport.dataset.zoomed = String(manualZoom > 1);
+  layoutAnnotations();
+}
+
+function updateZoomControls() {
+  get('zoomValue').textContent = `${Math.round(manualZoom * 100)}%`;
+  get('zoomOut').disabled = manualZoom <= MIN_ZOOM;
+  get('zoomIn').disabled = manualZoom >= MAX_ZOOM;
+}
+
+function updateControls() {
+  const info = descriptions[step];
+  const closedBack = wantsOutside && step === 0;
+  get('stateLabel').textContent = cardBusy ? '卡片移动中' : moving ? '翻折中' : closedBack ? '合拢 · 背面' : wantsOutside ? '外面平铺' : info.label;
+  const hint = closedBack ? '点击「翻回正面」，查看封面' : wantsOutside ? '点击「翻回内面」，继续查看内页' : info.hint;
+  get('hintText').textContent = touchInput ?
+    (manualZoom > 1 ? '双指缩放 · 单指拖动查看' : '双指缩放 · 轻点卡片翻页') :
+    manualZoom > 1 ? '拖动手册，查看放大后的页面' : step === 2 && !wantsOutside ? '点击最右页创意卡，可抽出查看正反面' : hint;
+  get('paperSize').textContent = info.size;
+  updateZoomControls();
+  get('leftLabel').textContent = requestedStep > 0 ? '合拢左页' : '翻开左页';
+  get('rightLabel').textContent = requestedStep === 2 ? '合拢右页' : '翻开右页';
+  get('rightButton').disabled = requestedStep === 0 || cardBusy;
+  get('closeButton').disabled = (requestedStep === 0 && !moving) || cardBusy;
+  for (const id of ['leftButton', 'openButton', 'demoButton', 'detailButton', 'fullscreenButton']) get(id).disabled = cardBusy;
+  get('openLabel').textContent = requestedStep === 2 ? '重新合拢' : '完整展开';
+  get('fullscreenNext').textContent = requestedStep === 2 ? '重新合拢' : '完整展开 →';
+  get('reverseButton').disabled = step === 1 || moving || cardBusy;
+  get('reverseLabel').textContent = step === 0 ? (wantsOutside ? '翻回正面' : '翻看背面') : (wantsOutside ? '翻回内面' : '翻看外面');
+  leftLeaf.setAttribute('aria-label', step > 0 ? '向内合拢左页和封面' : '向左翻开封面');
+  rightFoldButton.setAttribute('aria-label', step === 2 ? '向内合拢右页' : '向右展开内折页');
+  leftLeaf.setAttribute('aria-expanded', String(step >= 1));
+  rightFoldButton.setAttribute('aria-expanded', String(step === 2));
+  rightFoldButton.tabIndex = step > 0 ? 0 : -1;
+  rightFoldButton.disabled = step === 0 || cardBusy;
+  rightLeaf.style.pointerEvents = !cardBusy && (step > 0 || model.left > 0.6) ? 'auto' : 'none';
+  giftControls?.setBookEnabled(step === 2 && !wantsOutside && !moving && !cardBusy);
+  preview.setAttribute('aria-busy', String(moving || cardBusy));
+  preview.dataset.step = String(step);
+  preview.dataset.targetStep = String(requestedStep);
+  preview.dataset.outside = String(wantsOutside);
+  for (const button of stepButtons) {
+    button.disabled = cardBusy;
+    if (Number(button.dataset.step) === step) button.setAttribute('aria-current', 'step');
+    else button.removeAttribute('aria-current');
+  }
+  updateDimensions();
+}
+
+function animateModel(target, milliseconds = 1050) {
+  const initial = { ...model };
+  const duration = reducedMotion.matches ? 90 : milliseconds;
+  animationActive = true;
+  return new Promise((resolve) => {
+    const start = performance.now();
+    function frame(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const ease = progress < 0.5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2;
+      for (const key of Object.keys(target)) model[key] = initial[key] + (target[key] - initial[key]) * ease;
+      render();
+      if (progress < 1) requestAnimationFrame(frame);
+      else { Object.assign(model, target); animationActive = false; render(); resolve(); }
+    }
+    requestAnimationFrame(frame);
+  });
+}
+
+async function drive() {
+  if (moving) return;
+  moving = true; updateControls();
+  try {
+    while (step !== requestedStep || model.turn !== Number(wantsOutside)) {
+      if (model.turn > 0 && (step !== requestedStep || !wantsOutside)) { await animateModel({ turn: 0 }, 900); continue; }
+      if (step !== requestedStep) {
+        const next = step + Math.sign(requestedStep - step);
+        await animateModel({ left: Number(next >= 1), right: Number(next >= 2) });
+        step = next; updateControls(); continue;
+      }
+      await animateModel({ turn: Number(wantsOutside) }, 1050);
+    }
+  } finally {
+    moving = false; updateControls();
+    get('announcement').textContent = `${wantsOutside ? '已翻至外面。' : ''}${descriptions[step].label}。${descriptions[step].size}。`;
+    const pending = settleCallbacks; settleCallbacks = [];
+    for (const callback of pending) callback();
+  }
+}
+
+function stopDemo() {
+  if (demo) demo.abort();
+  demo = null;
+  get('demoLabel').textContent = '演示一次';
+  get('demoIcon').classList.remove('playing');
+}
+
+function requestStep(next, { fromDemo = false } = {}) {
+  if (cardBusy) return Promise.resolve();
+  if (!fromDemo) stopDemo();
+  manualGestures?.reset();
+  requestedStep = Math.max(0, Math.min(2, next));
+  wantsOutside = false; pan.x = 0; pan.y = 0;
+  updateControls();
+  const settled = new Promise((resolve) => settleCallbacks.push(resolve));
+  void drive();
+  return settled;
+}
+
+function wait(milliseconds, signal) {
+  return new Promise((resolve) => {
+    if (signal.aborted) return resolve();
+    const timeout = setTimeout(resolve, milliseconds);
+    signal.addEventListener('abort', () => { clearTimeout(timeout); resolve(); }, { once: true });
+  });
+}
+
+get('leftButton').addEventListener('click', () => requestStep(requestedStep > 0 ? 0 : 1));
+leftLeaf.addEventListener('click', () => requestStep(requestedStep > 0 ? 0 : 1));
+get('rightButton').addEventListener('click', () => requestStep(requestedStep === 2 ? 1 : 2));
+rightFoldButton.addEventListener('click', () => requestStep(requestedStep === 2 ? 1 : 2));
+get('openButton').addEventListener('click', () => requestStep(requestedStep === 2 ? 0 : 2));
+get('fullscreenNext').addEventListener('click', () => requestStep(requestedStep === 2 ? 0 : 2));
+get('closeButton').addEventListener('click', () => requestStep(0));
+get('fullscreenClose').addEventListener('click', () => requestStep(0));
+for (const button of stepButtons) button.addEventListener('click', () => requestStep(Number(button.dataset.step)));
+
+function setZoom(value) {
+  manualGestures?.reset(); stopDemo();
+  manualZoom = clampZoom(value); pan.x = 0; pan.y = 0;
+  render(); updateControls();
+}
+get('zoomOut').addEventListener('click', () => setZoom(manualZoom - 0.25));
+get('zoomIn').addEventListener('click', () => setZoom(manualZoom + 0.25));
+get('fitButton').addEventListener('click', () => setZoom(1));
+
+manualGestures = attachManualGestures(viewport, {
+  getView: () => ({ zoom: manualZoom, pan }),
+  isBusy: () => moving || cardBusy,
+  onStart: stopDemo,
+  onChange: (view) => { manualZoom = view.zoom; Object.assign(pan, view.pan); render(); updateZoomControls(); },
+  onActive: (mode) => {
+    viewport.classList.toggle('panning', mode === 'panning');
+    viewport.classList.toggle('pinching', mode === 'pinching');
+    updateControls();
+  },
+});
+window.addEventListener('blur', () => manualGestures.reset());
+
+giftControls = attachGiftCards({
+  reducedMotion,
+  onStart: () => { stopDemo(); manualGestures.reset(); },
+  onBusyChange: (busy) => { cardBusy = busy; updateControls(); },
+});
+
+get('reverseButton').addEventListener('click', () => {
+  stopDemo();
+  if (step === 1 || moving) return;
+  wantsOutside = !wantsOutside;
+  void drive();
+});
+
+get('demoButton').addEventListener('click', async () => {
+  if (demo) { stopDemo(); return; }
+  demo = new AbortController();
+  const { signal } = demo;
+  get('demoLabel').textContent = '停止演示';
+  get('demoIcon').classList.add('playing');
+  for (const next of [0, 1, 2]) {
+    if (signal.aborted) return;
+    await requestStep(next, { fromDemo: true });
+    await wait(next === 0 ? 450 : 1100, signal);
+  }
+  if (!signal.aborted) stopDemo();
+});
+
+get('fullscreenButton').addEventListener('click', async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else if (preview.requestFullscreen) await preview.requestFullscreen();
+    else openDetail();
+  } catch { openDetail(); }
+});
+document.addEventListener('fullscreenchange', () => {
+  get('fullscreenButton').setAttribute('aria-label', document.fullscreenElement ? '退出全屏' : '全屏预览');
+  render();
+});
+
+const detailPages = {
+  firstSpread: { style: 'first-open', label: '第一折展开，左右器物家族' },
+  structure: { style: 'fold-structure', label: '折位缓冲结构' },
+  overview: { style: 'overview', label: '合拢、首次展开与内外双面综合展示' },
+  innerSpread: { style: 'full-inner', label: '完整内页' },
+  outerSpread: { style: 'full-outer', label: '完整背面' },
+  cover: { style: 'cover', label: '白色棉纹纸封面' },
+  products: { style: 'inner-left', label: '器物家族 01—04' },
+  productsRight: { style: 'products-continuation', label: '器物家族 05—08' },
+  founder: { style: 'founder', label: '器物的初心' },
+  back: { style: 'outer-middle', label: '封底' },
+  panorama: { style: 'panorama', label: '封面与封底连续画面' },
+  gifts: { style: 'inner-right gift-live-page', label: '随卡礼遇与原创夹卡' },
+  inserts: { label: '夹页详情' },
+};
+
+function selectDetail(name) {
+  const page = detailPages[name];
+  if (!page) return;
+  selectedDetail = name;
+  const inserts = name === 'inserts';
+  get('flatPage').hidden = inserts;
+  get('giftPages').hidden = !inserts;
+  get('flatPage').className = `flat-page ${page.style || ''}`;
+  get('flatPage').setAttribute('aria-label', `${page.label}平面稿`);
+  get('flatPage').setAttribute('role', name === 'gifts' ? 'group' : 'img');
+  get('detailPanel').setAttribute('aria-labelledby', `detail-${name}`);
+  const dimensions = ['innerSpread','outerSpread'].includes(name) ? '638 × 115 mm' : ['panorama','firstSpread'].includes(name) ? '425 × 115 mm' : '210 × 115 mm';
+  get('detailCaption').textContent = name === 'structure' ? '内折 3 mm · 外折 5 mm · 结构预留值，按纸板与夹卡叠厚打样校准' : name === 'overview' ? '3840 × 2160 px · 4K 综合展示' : inserts ? '180 × 95 mm · 横版原创创意贴纸卡 · 点击查看正反面' : `${dimensions} · ${page.label}`;
+  for (const tab of detailTabs) {
+    const active = tab.dataset.detail === name;
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+  }
+}
+
+function openDetail() {
+  stopDemo();
+  selectDetail(step === 2 ? (wantsOutside ? 'panorama' : 'products') : step === 1 ? 'firstSpread' : wantsOutside ? 'back' : 'cover');
+  if (!detailDialog.open) detailDialog.showModal();
+}
+
+get('detailButton').addEventListener('click', openDetail);
+get('closeDetail').addEventListener('click', () => detailDialog.close());
+detailDialog.addEventListener('click', (event) => { if (event.target === detailDialog) detailDialog.close(); });
+for (const tab of detailTabs) tab.addEventListener('click', () => selectDetail(tab.dataset.detail));
+document.querySelector('.detail-tabs').addEventListener('keydown', (event) => {
+  if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+  event.preventDefault();
+  const current = detailTabs.findIndex((tab) => tab.dataset.detail === selectedDetail);
+  let next = event.key === 'ArrowRight' ? (current + 1) % detailTabs.length : (current - 1 + detailTabs.length) % detailTabs.length;
+  if (event.key === 'Home') next = 0;
+  if (event.key === 'End') next = detailTabs.length - 1;
+  selectDetail(detailTabs[next].dataset.detail);
+  detailTabs[next].focus();
+});
+
+document.addEventListener('keydown', (event) => {
+  if (detailDialog.open || giftControls.isOpen() || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
+  event.preventDefault();
+  if (event.key === 'ArrowRight') void requestStep(requestedStep + 1);
+  if (event.key === 'ArrowLeft') void requestStep(requestedStep - 1);
+  if (event.key === 'Home') void requestStep(0);
+  if (event.key === 'End') void requestStep(2);
+});
+
+const previewResize = new ResizeObserver(() => render());
+previewResize.observe(viewport);
+previewResize.observe(viewTools);
+
+window.addEventListener('pagehide', stopDemo);
+reducedMotion.addEventListener('change', () => { if (!animationActive) render(); });
+window.addEventListener('pageshow', () => { render(); updateControls(); });
+render();
+updateControls();
+attachDownloads({ offlineDocument: offlineDocumentSnapshot });
+})();
+</script>
+</body>
+</html>

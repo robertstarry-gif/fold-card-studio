@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>FORMA 器物家族 · 原创交互包裹卡预览</title></head>
+<body style="margin:0;background:#091b2b;color:#d3ba87;font-family:serif"><p style="padding:28px">正在打开交互预览…</p>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const pack=__FOLD_REFERENCE_PACK_V1__;
+  const memo=new Map();
+  const token=/__GT_RESOURCE_(\d+)__/g;
+  const decode=(data)=>new TextDecoder().decode(Uint8Array.from(atob(data),c=>c.charCodeAt(0)));
+  const encode=(text)=>{
+    const bytes=new TextEncoder().encode(text); let binary='';
+    for(let i=0;i<bytes.length;i+=32768) binary+=String.fromCharCode(...bytes.subarray(i,i+32768));
+    return btoa(binary);
+  };
+  function resource(index){
+    index=Number(index);
+    if(memo.has(index)) return memo.get(index);
+    const item=pack.resources[index];
+    const data=item.data ?? encode(item.svg.replace(token,(_,child)=>resource(child)));
+    const url='data:'+item.mime+';base64,'+data; memo.set(index,url); return url;
+  }
+  const blobs=new Map();
+  function resourceUrl(index){
+    index=Number(index);
+    if(blobs.has(index)) return blobs.get(index);
+    const data=resource(index), binary=atob(data.slice(data.indexOf(',')+1));
+    const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+    const url=URL.createObjectURL(new Blob([bytes],{type:pack.resources[index].mime}));
+    blobs.set(index,url); return url;
+  }
+  const source='<!doctype html>\n'+document.documentElement.outerHTML;
+  const savedSource=JSON.stringify(source).replace(/<\/script/gi,'<\\/script');
+  const snapshot='<script>window.__GT_OFFLINE_SOURCE__='+savedSource+';<\/script>';
+  const page=decode(pack.template).replace(token,(_,index)=>resourceUrl(index));
+  document.open(); document.write(page.replace('<head>','<head>'+snapshot)); document.close();
+},{once:true});
+</script></body></html>

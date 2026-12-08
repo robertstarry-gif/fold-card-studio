@@ -1,0 +1,85 @@
+{
+  "brand": "FORMA",
+  "brand_cn": "器物家族",
+  "material_name": "350g 白色棉纹纸",
+  "cover_sub": "INDUSTRIAL OBJECT ARCHIVE · 2026",
+  "family_kicker": "FORMA OBJECT FAMILY",
+  "family_title": "器物家族",
+  "center_kicker": "THE CRAFT OF FORMA · FOUNDER NOTE",
+  "center_title": "器物的初心",
+  "center_paragraphs": [
+    [
+      "好的器物，在被打开之前，就该保持安静。",
+      "它不靠喧哗争夺注意，而是在触碰、翻折",
+      "与光线落下的那一刻，慢慢呈现它的秩序。"
+    ],
+    [
+      "从一块切削的原色钛金，到一张留有折痕",
+      "缓冲带的白色棉纸，我们相信精工与温度",
+      "并不矛盾——复杂工艺应当化作直觉体验。"
+    ],
+    [
+      "这份克制延续至今：回到材料本身，尊重",
+      "双手的尺度，把值得留下的细节，交到真",
+      "正使用它的人手中。"
+    ]
+  ],
+  "center_quote": [
+    "让克制的设计，",
+    "在手中慢慢展开。"
+  ],
+  "pocket_en": "Form, unfolded.",
+  "pocket_cn": "让克制的设计，在指尖慢慢展开。",
+  "products_left": [
+    {
+      "file": "prod-01.jpg",
+      "no": "01",
+      "name": "Forma Chrono",
+      "sub": "钛金属机械腕表"
+    },
+    {
+      "file": "prod-02.jpg",
+      "no": "02",
+      "name": "Forma Audio 01",
+      "sub": "无线头戴耳机"
+    },
+    {
+      "file": "prod-03.jpg",
+      "no": "03",
+      "name": "Forma Lens 01",
+      "sub": "便携定焦相机"
+    },
+    {
+      "file": "prod-04.jpg",
+      "no": "04",
+      "name": "Forma Sound",
+      "sub": "桌面声学音箱"
+    }
+  ],
+  "products_right": [
+    {
+      "file": "prod-05.jpg",
+      "no": "05",
+      "name": "Forma Lamp",
+      "sub": "便携无极台灯"
+    },
+    {
+      "file": "prod-06.jpg",
+      "no": "06",
+      "name": "Forma Desk",
+      "sub": "精工桌面时钟"
+    },
+    {
+      "file": "prod-07.jpg",
+      "no": "07",
+      "name": "Forma Pen",
+      "sub": "微弧钛金钢笔"
+    },
+    {
+      "file": "prod-08.jpg",
+      "no": "08",
+      "name": "Forma Kettle",
+      "sub": "手冲控温壶"
+    }
+  ]
+}
