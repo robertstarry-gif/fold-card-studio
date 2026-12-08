@@ -11,7 +11,7 @@
 [![零依赖](https://img.shields.io/badge/Dependencies-零框架依赖-34c759?style=for-the-badge)](./starter-template/)
 [![关注 X](https://img.shields.io/badge/X-@MarkAIVid-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/MarkAIVid)
 
-[English README](./README.md) · [**▶ 立即在线体验**](https://robertstarry-gif.github.io/fold-card-studio/) · [灵感来源](#-灵感来源与设计巧思) · [30 秒上手](#-30-秒快速上手mit-免费开源)
+[English README](./README.md) · [**▶ 立即在线体验**](https://robertstarry-gif.github.io/fold-card-studio/) · [灵感来源](#-灵感来源与创作过程) · [30 秒上手](#-30-秒快速上手mit-免费开源)
 
 </div>
 
@@ -35,13 +35,13 @@
 
 ---
 
-## 灵感来源与设计巧思
+## 灵感来源与创作过程
 
-大多数包装盒里的说明卡片只会被匆匆扫一眼。但当你拆开 **Apple Watch Ultra** 这样的包装时，那张包裹着产品的白色三折纸卡却带着令人屏息的克制与秩序——厚实的纯白棉纹纸、一折一景的阅读节奏，以及藏在最后一页卡袋里的小惊喜。
+最初只是偶然看到了 **Apple Watch Ultra** 包装盒里的那张折叠卡，觉得特别有意思，于是突发奇想：**能不能用 AI 把这种交互折叠卡在线做出来，而且不只停留在网页效果，还能严格按真实尺寸导出平面稿，直接打印成真正的实物？**
 
-**Fold Card Studio** 源于一个很纯粹的执念：**哪怕只是一张卡片，也值得做到极致。**
+带着这个想法，我前前后后迭代了 **29 个版本**，一路打磨翻折手感、毫米级折痕缓冲、350g 纯白棉纹纸质感、抽卡交互与平面稿输出，终于做出了自己想要的交互和展示方式。顺手打通这套结构后，我又紧接着设计了 **青花瓷、香氛、咖啡** 三个原创系列。
 
-- **关于封底的「白纸 × 白色海盗旗」**：在 Apple 致敬版的封底，我想融入 1983 年 Susan Kare 为 Macintosh 团队手绘的传奇**海盗旗**（*"It's more fun to be a pirate than to join the navy."*）。为了不破坏整面纯白棉纸的静谧，我们把白色骷髅与交叉骨做成**纯物理无墨盲压浮雕（Blind Deboss）**压入 350g 棉纸肌理之中，**唯独右眼的六色经典彩虹苹果以矢量专色点睛**——远看极度纯净，近看细节惊艳。
+- **封底的 1983 海盗旗彩蛋**：在 Apple 版的背面，我想加入苹果经典的 **1983 初代 Mac 海盗旗**（*"It's more fun to be a pirate than to join the navy."*）。因为海盗旗本身是白的、纸也是纯白的，最后做了**无墨盲压凹雕（Blind Deboss）**压进棉纸纤维里，只保留右眼那颗矢量六色彩虹苹果。
 
 <p align="center">
   <a href="https://robertstarry-gif.github.io/fold-card-studio/apple/">

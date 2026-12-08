@@ -37,11 +37,11 @@ Click any link below to **fold, flip, pull out the keepsake card, and zoom up to
 
 ## Inspiration & Origin Story
 
-Most packaging inserts are glanced at once and forgotten in the box. Yet when you unbox something like an **Apple Watch Ultra**, the folded white paper insert wrapped around the product carries a rare calm precision — thick cotton stock, deliberate fold pacing, clear product hierarchy, and a quiet moment of discovery.
+I stumbled upon the folded paper insert inside an **Apple Watch Ultra** box and thought it was genuinely fascinating. That sparked a simple question: **could I use AI to recreate this folding card right in the browser — not just as a visual demo, but with accurate print geometry so you can actually export and print it as a real physical card?**
 
-**Fold Card Studio** started from one stubborn conviction: **even a single card deserves obsessive craft.**
+I went down the rabbit hole and iterated through **29 versions** — refining the fold pacing, millimeter crease buffers, 350g pure-white cotton paper feel, pull-out card interaction, and flat print layouts until it finally matched the exact experience I had in mind. Once the Apple version felt right, I kept going and built three original editions on the same structure: **QĪNGHUĀ Porcelain**, **SĒRA Fragrance**, and **KŌHĪ Coffee**.
 
-- **The "White Flag on White Paper" Challenge**: On the back of the Apple tribute card, I wanted to honor Susan Kare's legendary **1983 Macintosh Pirate Flag** (*"It's more fun to be a pirate than to join the navy"*). Rather than slapping a heavy black rectangle onto a serene pure-white sheet, the skull and crossbones are **blind-debossed directly into the 350g cold-press cotton paper** — leaving only the classic **6-color vector Rainbow Apple** glowing cleanly in the right eye.
+- **Back-Cover Easter Egg (1983 Pirate Flag)**: On the back of the Apple edition, I wanted to add Apple's iconic **1983 Macintosh Pirate Flag** (*"It's more fun to be a pirate than to join the navy"*). Since both the flag and the 350g cotton stock are white, I went with a **blind-debossed impression** directly into the paper fibers — leaving only the classic **6-color vector Rainbow Apple** in the right eye.
 
 <p align="center">
   <a href="https://robertstarry-gif.github.io/fold-card-studio/apple/">
