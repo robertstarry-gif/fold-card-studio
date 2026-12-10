@@ -878,6 +878,33 @@
       transition: background .2s, border-color .2s;
     }
     .lang-pill:hover { background: var(--soft); border-color: rgba(0, 0, 0, 0.25); }
+    .nav-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .home-back-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 12px;
+      border-radius: 980px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      background: #ffffff;
+      color: var(--ink);
+      transition: background .2s, border-color .2s, color .2s;
+    }
+    .home-back-pill:hover { background: var(--soft); border-color: rgba(0, 0, 0, 0.24); }
+    .home-back-pill.is-return {
+      background: rgba(0, 113, 227, 0.10);
+      border-color: rgba(0, 113, 227, 0.24);
+      color: var(--blue);
+    }
+    .home-back-pill.is-return:hover {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #ffffff;
+    }
     .story-banner {
       background: #ffffff;
       border-radius: var(--radius-lg);
@@ -924,7 +951,9 @@
       .span-7, .span-5 { grid-column: span 12; }
     }
     @media (max-width: 720px) {
-      .nav-links { display: none; }
+      .nav-links, .nav-gh { display: none; }
+      .nav-brand { font-size: 14px; }
+      .home-back-pill { font-size: 11px; padding: 4px 9px; }
       .hero { padding: 34px 14px 48px; }
       .stage-frame-box { height: 520px; }
       .spot-body { padding: 26px 22px; }
@@ -934,7 +963,10 @@
 <body>
   <header class="global-nav">
     <div class="nav-inner">
-      <a class="nav-brand" href="#top"><svg aria-hidden="true" style="margin-right:10px" width="22.4" height="16.0" viewBox="0 0 28 20"><path d="M1.5 4.2L9.2 1.8V15.8L1.5 18.2Z" fill="#1d1d1f"/><path d="M10.4 1.8L17.6 4.2V18.2L10.4 15.8Z" fill="#1d1d1f" opacity="0.65"/><path d="M18.8 4.2L26.5 1.8V15.8L18.8 18.2Z" fill="#1d1d1f"/></svg>Fold Card Studio</a>
+      <div class="nav-left">
+        <a class="nav-brand" href="#top"><svg aria-hidden="true" style="margin-right:10px" width="22.4" height="16.0" viewBox="0 0 28 20"><path d="M1.5 4.2L9.2 1.8V15.8L1.5 18.2Z" fill="#1d1d1f"/><path d="M10.4 1.8L17.6 4.2V18.2L10.4 15.8Z" fill="#1d1d1f" opacity="0.65"/><path d="M18.8 4.2L26.5 1.8V15.8L18.8 18.2Z" fill="#1d1d1f"/></svg>Fold Card Studio</a>
+        <a class="home-back-pill" id="mainSiteBack" href="https://goudanmark.com/" target="_blank" rel="noopener" data-zh="狗蛋Mark 主站 ↗" data-en="GouDanMark ↗">狗蛋Mark 主站 ↗</a>
+      </div>
       <nav class="nav-links" aria-label="主导航">
         <a href="#live-stage" data-zh="在线体验" data-en="Live Stage">在线体验</a>
         <a href="#craft" data-zh="灵感与工艺" data-en="Story & Craft">灵感与工艺</a>
@@ -1223,7 +1255,7 @@ python3 build_starter.py
   <footer>
     <div class="footer-inner">
       <span data-zh="Fold Card Studio · MIT 开源交互包裹卡引擎。Apple 产品家族为个人致敬研究（非商用）；QĪNGHUĀ 青花瓷 / SĒRA / KŌHĪ 为 100% 原创演示素材。" data-en="Fold Card Studio · MIT Open-Source Tri-Fold Card Engine. Apple Family is a non-commercial design tribute; QĪNGHUĀ / SĒRA / KŌHĪ are 100% original showcases.">Fold Card Studio · MIT 开源交互包裹卡引擎。Apple 产品家族为个人致敬研究（非商用）；QĪNGHUĀ 青花瓷 / SĒRA / KŌHĪ 为 100% 原创演示素材。</span>
-      <span><a id="footGit" href="https://github.com/robertstarry-gif/fold-card-studio" target="_blank" rel="noopener">GitHub</a> · <a id="footX" href="https://x.com/MarkAIVid" target="_blank" rel="noopener">X · @MarkAIVid</a> · <a href="mailto:robertstarry@outlook.com">Email</a></span>
+      <span><a href="https://goudanmark.com/" target="_blank" rel="noopener">goudanmark.com</a> · <a id="footGit" href="https://github.com/robertstarry-gif/fold-card-studio" target="_blank" rel="noopener">GitHub</a> · <a id="footX" href="https://x.com/MarkAIVid" target="_blank" rel="noopener">X · @MarkAIVid</a> · <a href="mailto:robertstarry@outlook.com">Email</a></span>
     </div>
   </footer>
 
@@ -1235,7 +1267,24 @@ python3 build_starter.py
       let cfg = { ...defaults };
       let currentSlug = 'apple';
 
-      const qsLang = new URLSearchParams(location.search).get('lang');
+      const qsParams = new URLSearchParams(location.search);
+      const qsLang = qsParams.get('lang');
+      const qsFrom = qsParams.get('from');
+      if (qsFrom === 'goudanmark' || (document.referrer || '').includes('goudanmark.com')) {
+        try { sessionStorage.setItem('fcs_from_site', 'goudanmark'); } catch {}
+      }
+      const fromMainSite = (() => {
+        try { return sessionStorage.getItem('fcs_from_site') === 'goudanmark'; } catch { return qsFrom === 'goudanmark'; }
+      })();
+      const backLink = document.getElementById('mainSiteBack');
+      if (backLink && fromMainSite) {
+        backLink.href = 'https://goudanmark.com/#/products';
+        backLink.removeAttribute('target');
+        backLink.removeAttribute('rel');
+        backLink.classList.add('is-return');
+        backLink.dataset.zh = '← 返回主站';
+        backLink.dataset.en = '← Back to Site';
+      }
       const savedLang = (() => { try { return localStorage.getItem('fcs_lang'); } catch { return null; } })();
       const autoLang = (navigator.language || 'zh').toLowerCase().startsWith('zh') ? 'zh' : 'en';
       let lang = (qsLang === 'en' || qsLang === 'zh') ? qsLang : (savedLang === 'en' || savedLang === 'zh' ? savedLang : autoLang);
